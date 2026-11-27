@@ -55,7 +55,7 @@ $nameFont = New-Object System.Drawing.Font 'Segoe UI', 92, ([System.Drawing.Font
 $g.DrawString('Michal Kopčil', $nameFont, $white, ($left - 4), 214, $typo)
 
 $roleFont = New-Object System.Drawing.Font 'Segoe UI Semibold', 44, ([System.Drawing.FontStyle]::Regular), ([System.Drawing.GraphicsUnit]::Pixel)
-$g.DrawString('Fullstack Developer · RAG & LLM apps', $roleFont, (New-Object System.Drawing.SolidBrush $amber), ($left - 2), 338, $typo)
+$g.DrawString('Fullstack Developer focused on RAG', $roleFont, (New-Object System.Drawing.SolidBrush $amber), ($left - 2), 338, $typo)
 
 $stackFont = New-Object System.Drawing.Font 'Segoe UI', 30, ([System.Drawing.FontStyle]::Regular), ([System.Drawing.GraphicsUnit]::Pixel)
 $g.DrawString('Python · React · TypeScript', $stackFont, (New-Object System.Drawing.SolidBrush $muted), $left, 404, $typo)

@@ -34,11 +34,11 @@ export const thesisLinks = {
 
 export const profile = {
   name: 'Michal Kopčil',
-  // Non-breaking spaces keep "RAG & LLM apps" on one line on phones.
-  role: 'Fullstack Developer · RAG & LLM apps',
+  // The non-breaking space keeps "on RAG" together on phones.
+  role: 'Fullstack Developer focused on RAG',
   stack: 'Python · React · TypeScript',
   intro:
-    'I build RAG systems in Python, from raw data to a deployed, evaluated system. My NXP-awarded master’s thesis is a Czech RAG assistant deployed on a single GPU server. At Chyron, I build React and TypeScript interfaces for live TV broadcasting.',
+    'For my master’s thesis I built a Czech RAG assistant end to end, from raw website data to a deployed and evaluated system on one GPU server. The thesis won the NXP Award. At Chyron, I build React and TypeScript interfaces for live TV broadcasting.',
   location: 'Brno, Czech Republic',
   email: 'kopcil.misa@gmail.com',
   linkedin: 'https://www.linkedin.com/in/michal-kopcil1/',
@@ -94,7 +94,7 @@ export const routes: readonly Route[] = [
     nav: true,
     title: 'Michal Kopčil · Fullstack Developer (RAG, Python, React)',
     description:
-      'Fullstack developer from Brno. I build RAG systems in Python end to end, and React and TypeScript interfaces for live TV at Chyron.',
+      'Fullstack developer from Brno. For my master’s thesis I built a Czech RAG assistant end to end; at Chyron I build React and TypeScript interfaces for live TV.',
   },
   {
     id: 'projects',
