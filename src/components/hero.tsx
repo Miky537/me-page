@@ -1,4 +1,4 @@
-import { Award, Download, Mail, Target } from 'lucide-react'
+import { Award, FileText, Mail, Target } from 'lucide-react'
 import { highlights, profile, trace } from '@/content'
 import { cn } from '@/lib/cn'
 import { Badge } from '@/ui/badge'
@@ -39,20 +39,22 @@ export function Hero() {
             <Button asChild>
               <a
                 href={profile.cv.en.href}
-                download
-                aria-label={`Download CV in English (PDF, ${profile.cv.en.size})`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`CV in English (PDF, ${profile.cv.en.size}, opens in a new tab)`}
               >
-                <Download />
-                Download CV
+                <FileText />
+                View CV
               </a>
             </Button>
             <Button asChild variant="outline">
               <a
                 href={profile.cv.cz.href}
-                download
-                aria-label={`Download CV in Czech (PDF, ${profile.cv.cz.size})`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`CV in Czech (PDF, ${profile.cv.cz.size}, opens in a new tab)`}
               >
-                <Download />
+                <FileText />
                 Czech CV
               </a>
             </Button>
@@ -166,7 +168,7 @@ function TraceCard() {
         </Badge>
         <Badge className="absolute -bottom-4 -left-3 bg-white py-2 shadow-float sm:-left-6">
           <Target className="text-highlight" aria-hidden="true" />
-          90.8 % retrieval accuracy
+          {trace.retrievalBadge}
         </Badge>
       </div>
 

@@ -1,8 +1,8 @@
 import {
   BrainCircuit,
   ChartColumn,
-  Code,
   DatabaseZap,
+  GraduationCap,
   Languages,
   LayoutDashboard,
   ListFilter,
@@ -18,16 +18,27 @@ import {
 
 /**
  * All copy and data for the site lives here, so text can change without touching components.
- * Thesis facts come from the utb-assistant repo (README.md, backend/docs/Architecture.md,
- * backend/docs/EVAL_RESULTS.md). Keep them in sync with those sources.
+ * Thesis facts come from the thesis itself (chapter 8, evaluation) and the utb-assistant repo
+ * (README.md, backend/docs/Architecture.md, backend/docs/EVAL_RESULTS.md). Where they differ,
+ * the thesis wins, because it's the version others can read.
  */
+
+/**
+ * Outside proof for the thesis. Fill in the address of the thesis in the UTB repository and of
+ * the NXP award announcement; links to them appear on the case study and About pages once set.
+ */
+export const thesisLinks = {
+  thesis: null as string | null,
+  award: null as string | null,
+}
 
 export const profile = {
   name: 'Michal Kopčil',
-  role: 'Fullstack Developer',
+  // Non-breaking spaces keep "RAG & LLM apps" on one line on phones.
+  role: 'Fullstack Developer · RAG & LLM apps',
   stack: 'Python · React · TypeScript',
   intro:
-    'In Python, I build retrieval systems: my master’s thesis is a Czech RAG assistant I took from raw data to a deployed, evaluated system. At Chyron, I build React and TypeScript interfaces for live TV broadcasting.',
+    'I build RAG systems in Python, from raw data to a deployed, evaluated system. My NXP-awarded master’s thesis is a Czech RAG assistant deployed on a single GPU server. At Chyron, I build React and TypeScript interfaces for live TV broadcasting.',
   location: 'Brno, Czech Republic',
   email: 'kopcil.misa@gmail.com',
   linkedin: 'https://www.linkedin.com/in/michal-kopcil1/',
@@ -39,7 +50,7 @@ export const profile = {
 
 /** Short facts shown as chips under the hero text. */
 export const highlights: ReadonlyArray<{ text: string; icon: LucideIcon }> = [
-  { text: 'Python for years, from scripts to RAG', icon: Code },
+  { text: 'Ing. (MSc) Software Engineering · 2026', icon: GraduationCap },
   { text: '2+ years of commercial React and TypeScript', icon: LayoutDashboard },
   { text: 'Brno', icon: MapPin },
 ]
@@ -50,11 +61,13 @@ export const trace = {
   translation: 'When is the study office open?',
   steps: [
     { stage: 'Embed', detail: 'BGE-M3 + 3× BM25', value: '1024-d' },
-    { stage: 'Search', detail: '8 legs, RRF in Qdrant', value: '160' },
-    { stage: 'Rerank', detail: 'Cross-encoder, top 80', value: '→ 20' },
-    { stage: 'Guard', detail: 'Answer, hedge or refuse', value: 'score' },
+    { stage: 'Search', detail: '8 lists, RRF in Qdrant', value: '160 candidates' },
+    { stage: 'Rerank', detail: 'Cross-encoder scores 80', value: 'top 20' },
+    { stage: 'Guard', detail: 'Answer, hedge or refuse', value: 'score ≥ 0.15' },
     { stage: 'Generate', detail: 'qwen3:14b, streamed', value: '1.4 s' },
   ],
+  /** Floating badge on the trace card. */
+  retrievalBadge: '90.8% retrieval accuracy',
   footnote:
     'Schematic of the production pipeline, not a live log. 1.4 s is the median time to first token.',
 } as const
@@ -79,9 +92,9 @@ export const routes: readonly Route[] = [
     path: '/',
     label: 'Home',
     nav: true,
-    title: 'Michal Kopčil · Fullstack Developer (Python, React, TypeScript)',
+    title: 'Michal Kopčil · Fullstack Developer (RAG, Python, React)',
     description:
-      'Fullstack developer from Brno: retrieval systems in Python, and React and TypeScript interfaces for live TV at Chyron.',
+      'Fullstack developer from Brno. I build RAG systems in Python end to end, and React and TypeScript interfaces for live TV at Chyron.',
   },
   {
     id: 'projects',
@@ -148,9 +161,9 @@ export const featured = {
   summary:
     'A Czech chatbot for the website of the Faculty of Applied Informatics in Zlín. It answers only from the faculty’s own pages and PDFs, and says so when they don’t cover the question.',
   facts: [
-    'Master’s thesis, awarded by NXP',
-    'Python, Qdrant, Ollama and React, without LangChain',
-    '90.8 % retrieval accuracy on paraphrased Czech questions',
+    'Master’s thesis, winner of the NXP Award',
+    'Python, Qdrant, Ollama and React, built without LangChain or LlamaIndex to control every stage',
+    '90.8% retrieval accuracy on paraphrased Czech questions',
     'Layered protection against misuse: prompt-injection rules and tests, refusals, rate limits',
   ],
 } as const
@@ -170,6 +183,10 @@ export const skills = [
       'Qdrant',
       'Ollama',
       'Open-source LLMs',
+      'Claude API',
+      'Structured output (Pydantic)',
+      'Prompt engineering',
+      'LLM evaluation and ablations',
       'FastAPI',
       'Deployment on GCP',
     ],
@@ -189,20 +206,18 @@ export const skills = [
     ],
   },
   {
-    title: 'AI-assisted development',
+    title: 'Workflow and tools',
     icon: Workflow,
-    items: [
-      'Claude Code',
-      'Subagents',
-      'MCP servers',
-      'Skills',
-      'Hooks',
-      'Spec and plan review',
-      'Design review by a second agent',
-      'Test-verified refactors',
-    ],
+    text: 'AI-first with Claude Code: I write the specs, review every diff and verify with tests.',
+    items: ['Claude Code', 'Git and CI', 'Docker', 'Linux'],
   },
-] as const
+] as const satisfies ReadonlyArray<{
+  title: string
+  icon: LucideIcon
+  /** Optional sentence shown above the badges. */
+  text?: string
+  items: readonly string[]
+}>
 
 export type Project = {
   id: string
@@ -226,13 +241,13 @@ export const otherProjects: readonly Project[] = [
     kind: 'Personal project',
     status: 'In progress',
     summary:
-      'Paste a link to a news article and get a structured analysis: its claims, its stance on people, organisations and topics, and its intent and tone.',
+      'The goal: paste a link to a news article and get a structured analysis of its claims, its stance on people, organisations and topics, and its intent and tone. I’m building the hand-annotated evaluation set first, then the pipeline on the Claude API with Pydantic models for structured output.',
     tags: ['Python', 'Claude API', 'Pydantic', 'FastAPI', 'React'],
     info: {
       title: 'Why NewsAn',
       paragraphs: [
         'It won’t tell you whether an article is true. It shows what stance the article takes and who holds it, the author or someone they quote, so the slant is visible at a glance.',
-        'A Python pipeline built around an LLM, Czech news first, with a hand-annotated evaluation set to measure it.',
+        'A Python pipeline built around an LLM, Czech news first. The evaluation set comes before the features, so every prompt or model change can be measured from day one.',
       ],
     },
   },
@@ -241,7 +256,7 @@ export const otherProjects: readonly Project[] = [
     title: 'Frontends for live TV broadcasting',
     kind: 'Commercial work at Chyron',
     summary:
-      'React and TypeScript modules of NewsTicker (Headlines, Finance and Lottery) and CAMIO, with performance work on data-heavy grids and refactoring of shared components and forms.',
+      'React and TypeScript modules of NewsTicker (Headlines, Finance and Lottery) and CAMIO, with performance work on grids with tens of thousands of rows and refactoring of shared components and forms.',
     tags: ['React', 'TypeScript', 'MUI', 'Performance'],
     note: 'Internal product, no public demo',
   },
@@ -262,7 +277,7 @@ export const experience = [
     role: 'Frontend Developer',
     company: 'Chyron',
     place: 'Brno',
-    text: 'Chyron makes software for live TV broadcasting. I build the React and TypeScript frontends of NewsTicker (its Headlines, Finance and Lottery modules) and CAMIO, with a focus on performance of data-heavy grids and on refactoring shared components and forms.',
+    text: 'Chyron makes software for live TV broadcasting. I build the React and TypeScript frontends of NewsTicker (its Headlines, Finance and Lottery modules) and CAMIO. Grids with tens of thousands of rows used to take 10–15 s to render; after my optimisation they take hundreds of milliseconds. I also refactor shared components and forms.',
   },
   {
     period: '07/2023 – 12/2023',
@@ -286,7 +301,7 @@ export const caseStudy = {
   title: 'UTB Assistant',
   summary:
     'A Czech RAG chatbot for the website of the Faculty of Applied Informatics, Tomas Bata University in Zlín. I built it end to end for my master’s thesis: data cleaning, retrieval, evaluation, the API and the streaming React UI.',
-  meta: ['Master’s thesis, 2026', 'Awarded by NXP'],
+  meta: ['Master’s thesis, 2026', 'NXP Award for an exemplary thesis'],
   requirements: [
     {
       title: 'Grounded answers only',
@@ -391,7 +406,7 @@ export const flows = {
         title: 'Store',
         text: 'Every chunk gets one dense and three sparse vectors in Qdrant.',
         detail:
-          '~104k chunks and ~414k vectors, with int8 quantization. Everything fits on one 24 GB GPU.',
+          '~104k chunks and ~414k vectors, with int8 quantization, kept in RAM. The LLM, embedder and reranker share one 24 GB GPU.',
       },
     ],
   },
@@ -399,7 +414,7 @@ export const flows = {
 
 export const atAGlance = [
   'One GCP VM with an NVIDIA L4 (24 GB)',
-  'No external LLM APIs, no LangChain',
+  'No external LLM APIs, no LangChain or LlamaIndex',
   '~104k chunks and ~414k vectors in Qdrant',
   'Streaming FastAPI backend, React 19 frontend',
   'Guarded against misuse: prompt-injection and prompt-leak tests, rate limits, API key kept behind the proxy',
@@ -408,20 +423,22 @@ export const atAGlance = [
 export const results = {
   stats: [
     {
-      value: '90.8 %',
+      value: '90.8%',
       label: 'retrieval accuracy',
-      detail: '131 paraphrased Czech questions: informal, short, misspelled and rephrased.',
+      detail:
+        'Share of 131 paraphrased Czech questions (informal, misspelled, short, rephrased) where the retrieved chunks include a correct source.',
     },
     {
-      value: '4.9 %',
+      value: '4.9%',
       label: 'unfaithful answers',
       detail:
-        '11 of 225 answers flagged by an LLM judge (qwen3:14b) against the retrieved context.',
+        '11 of 225 answers flagged by an LLM judge (qwen3:14b) against the retrieved context. The other 95.1% were fully or partly grounded.',
     },
     {
-      value: '79.8 %',
-      label: 'synthetic recall',
-      detail: '168 manually reviewed questions across 10 kinds of content.',
+      value: '79.8%',
+      label: 'synthetic recall@15',
+      detail:
+        'Share of 168 hand-reviewed questions, generated from random chunks across 10 kinds of content, that find their source chunk in the top 15.',
     },
     {
       value: '1.4 s',
@@ -430,16 +447,18 @@ export const results = {
     },
   ],
   models: {
-    title: 'Six open-source LLMs, one judge',
-    text: 'Same retrieval and questions for each model. “Faithful” counts only answers the model didn’t refuse, so refusing can’t raise the score.',
+    title: 'Six open-source LLMs, same retrieval, one judge',
+    text: 'Share of answered questions where every claim is backed by the retrieved context. Refusals are counted separately. This comparison ran before the final retrieval changes, so the production numbers above are higher.',
+    // Thesis, table 8.5: the F % column (faithful / answered questions).
     rows: [
-      { model: 'qwen3:14b', faithful: 89.1, chosen: true },
-      { model: 'qwen3.5:4b', faithful: 80.7 },
+      { model: 'qwen3:14b', faithful: 83.2, chosen: true },
+      { model: 'qwen3:4b', faithful: 80.7 },
       { model: 'llama3.1:8b', faithful: 79.6 },
+      { model: 'gemma4-26b-a4b', faithful: 77.9 },
       { model: 'gemma3:4b', faithful: 76.3 },
       { model: 'phi4-mini', faithful: 57.8 },
     ],
-    note: 'The sixth, Gemma 4 26B, was tested later on improved retrieval: 92.3 %, but about 8 s per answer.',
+    note: 'qwen3:4b comes close but refused 28.2% of questions. Gemma 4 had the most fully or partly grounded answers (92.3% against 89.1%) and better Czech, but it needs about 18 GB of VRAM against 9 GB, on a GPU shared with the embedder and reranker.',
   },
 } as const
 
@@ -452,7 +471,7 @@ export const decisions = [
   {
     title: 'A bigger reranker pool instead of hand-written rules',
     icon: ListFilter,
-    text: 'My query-specific heuristics were making up for a reranker that only saw 20 candidates. Giving it 80 made them dead weight, so I deleted about 700 lines. Time to first token dropped 47 % and faithfulness rose 4.3 points.',
+    text: 'My query-specific heuristics were making up for a reranker that only saw 20 candidates. With 80, the plain pipeline scored higher without them, so I took them out of production. Time to first token dropped 47% and faithfulness rose 4.3 points.',
   },
   {
     title: 'Refuse rather than guess',
@@ -472,7 +491,7 @@ export const about = {
     {
       title: 'Frontends that hold up',
       icon: LayoutDashboard,
-      text: 'React and TypeScript in production broadcast software: data-heavy grids tuned by measuring and removing re-renders, shared components and forms refactored for reuse.',
+      text: 'React and TypeScript in production broadcast software: grids with tens of thousands of rows brought from 10–15 s to hundreds of milliseconds by measuring and removing re-renders, shared components and forms refactored for reuse.',
     },
     {
       title: 'RAG from data to answer',
@@ -483,33 +502,35 @@ export const about = {
       title: 'Decisions backed by numbers',
       icon: ChartColumn,
       text: 'A custom evaluation set, ablations of each pipeline stage and an LLM judge. Every retrieval change is logged with its eval results.',
+      /** Adds a link to the thesis once thesisLinks.thesis is set. */
+      thesisLink: 'Ablations in the thesis',
     },
   ],
   workflow: {
-    title: 'I do the thinking, AI agents do the typing',
-    text: 'I work AI-first with Claude Code, and the judgement stays with me.',
+    title: 'AI-first, with every diff reviewed',
+    text: 'I work with Claude Code every day. I write the specs and the plan, agents help with the implementation, and I review every change and verify it with tests.',
     steps: [
       {
         title: 'Think',
         text: 'I own the architecture, the specs and the plan. A separate agent challenges the design before anything is built.',
       },
       {
-        title: 'Delegate',
-        text: 'Agents do the manual work: implementing, refactoring and writing tests.',
+        title: 'Build',
+        text: 'I implement with agents as pair programmers and review every change they make.',
       },
       {
         title: 'Verify',
-        text: 'Every refactor is checked with tests and a UI comparison before it lands.',
+        text: 'Every change is checked with tests and a UI comparison before it lands.',
       },
     ],
-    footnote: 'I also shape what the agents know: skills, hooks and MCP servers.',
+    footnote: 'I also set up the agents’ tooling: skills, hooks and MCP servers.',
   },
   education: [
     {
       period: '2024 – 2026',
       degree: 'Ing. (MSc) in Software Engineering',
       school: 'Tomas Bata University in Zlín',
-      thesis: 'Thesis: UTB Assistant, awarded by NXP',
+      thesis: 'Thesis: UTB Assistant, winner of the NXP Award',
     },
     {
       period: '2020 – 2024',
@@ -519,6 +540,7 @@ export const about = {
   ],
   /** CEFR level as a step from 1 (A1) to 6 (C2). */
   languages: [
+    { name: 'Czech', level: 'Native', step: 6 },
     { name: 'English', level: 'B2', note: 'FCE', step: 4 },
     { name: 'German', level: 'A2', step: 2 },
   ],

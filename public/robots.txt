@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://michal-kopcil.vercel.app/sitemap.xml

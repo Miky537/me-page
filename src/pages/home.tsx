@@ -40,6 +40,11 @@ export function HomePage() {
                     </IconBadge>
                     <h3 className="text-lg font-bold tracking-tight">{group.title}</h3>
                   </div>
+                  {'text' in group && (
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                      {group.text}
+                    </p>
+                  )}
                   <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={group.title}>
                     {group.items.map((item) => (
                       <li key={item}>

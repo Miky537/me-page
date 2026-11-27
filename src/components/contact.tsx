@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react'
+import { FileText } from 'lucide-react'
 import { profile } from '@/content'
 import { Button } from '@/ui/button'
 import { Container } from './container'
@@ -38,11 +38,12 @@ export function Contact() {
               <Button asChild variant="inverse">
                 <a
                   href={profile.cv.en.href}
-                  download
-                  aria-label={`Download CV in English (PDF, ${profile.cv.en.size})`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`CV in English (PDF, ${profile.cv.en.size}, opens in a new tab)`}
                 >
-                  <Download />
-                  Download CV
+                  <FileText />
+                  View CV
                 </a>
               </Button>
               <Button asChild variant="inverse-outline">

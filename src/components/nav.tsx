@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react'
+import { FileText } from 'lucide-react'
 import { profile, routes } from '@/content'
 import { useRouter } from '@/lib/router'
 import { Button } from '@/ui/button'
@@ -47,10 +47,11 @@ export function Nav() {
         <Button asChild size="sm" className="justify-self-end px-2.5 sm:px-3.5">
           <a
             href={profile.cv.en.href}
-            download
-            aria-label={`Download CV (English, PDF, ${profile.cv.en.size})`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`CV (English, PDF, ${profile.cv.en.size}, opens in a new tab)`}
           >
-            <Download className="hidden sm:block" />
+            <FileText className="hidden sm:block" />
             CV
           </a>
         </Button>

@@ -1,5 +1,5 @@
-import { Award, Plug } from 'lucide-react'
-import { about, caseStudyPath } from '@/content'
+import { ArrowUpRight, Award, Plug } from 'lucide-react'
+import { about, caseStudyPath, thesisLinks } from '@/content'
 import { Container } from '@/components/container'
 import { Link } from '@/components/router'
 import { Section } from '@/components/section'
@@ -43,6 +43,17 @@ export function AboutPage() {
                   </IconBadge>
                   <h3 className="mt-5 text-lg font-bold tracking-tight">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                  {'thesisLink' in item && thesisLinks.thesis && (
+                    <a
+                      href={thesisLinks.thesis}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-0.5 text-sm font-semibold text-highlight-strong underline decoration-tint-300 underline-offset-4 hover:decoration-highlight"
+                    >
+                      {item.thesisLink}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                 </Card>
               </li>
             )

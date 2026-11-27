@@ -1,5 +1,5 @@
-import { Award, ChevronLeft, GraduationCap } from 'lucide-react'
-import { atAGlance, caseStudy, decisions, results } from '@/content'
+import { ArrowUpRight, Award, ChevronLeft, GraduationCap } from 'lucide-react'
+import { atAGlance, caseStudy, decisions, results, thesisLinks } from '@/content'
 import { Container } from '@/components/container'
 import { DemoMedia } from '@/components/demo-media'
 import { Pipeline } from '@/components/pipeline'
@@ -7,6 +7,7 @@ import { Link } from '@/components/router'
 import { Section } from '@/components/section'
 import { cn } from '@/lib/cn'
 import { Badge } from '@/ui/badge'
+import { Button } from '@/ui/button'
 import { Card, IconBadge } from '@/ui/card'
 
 export function CaseStudyPage() {
@@ -50,6 +51,26 @@ export function CaseStudyPage() {
               </li>
             ))}
           </ul>
+          {(thesisLinks.thesis || thesisLinks.award) && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {thesisLinks.thesis && (
+                <Button asChild variant="outline" size="sm">
+                  <a href={thesisLinks.thesis} target="_blank" rel="noopener noreferrer">
+                    Read the thesis
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </Button>
+              )}
+              {thesisLinks.award && (
+                <Button asChild variant="outline" size="sm">
+                  <a href={thesisLinks.award} target="_blank" rel="noopener noreferrer">
+                    NXP award
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </Button>
+              )}
+            </div>
+          )}
         </Container>
       </header>
 
@@ -174,7 +195,7 @@ export function CaseStudyPage() {
                             />
                           </span>
                           <span className="w-14 text-right text-sm font-bold tabular-nums">
-                            {row.faithful.toFixed(1)} %
+                            {row.faithful.toFixed(1)}%
                           </span>
                         </div>
                       </td>
@@ -186,6 +207,22 @@ export function CaseStudyPage() {
             <p className="mt-4 text-xs leading-relaxed text-subtle-foreground">{models.note}</p>
           </figure>
         </Card>
+
+        {thesisLinks.thesis && (
+          <p className="mt-6 text-sm text-muted-foreground">
+            Full methodology, ablations and the limits of the LLM judge are in the{' '}
+            <a
+              href={thesisLinks.thesis}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 font-semibold text-highlight-strong underline decoration-tint-300 underline-offset-4 hover:decoration-highlight"
+            >
+              thesis
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+            .
+          </p>
+        )}
       </Section>
 
       <Section id="decisions-title" title="Decisions that mattered">
