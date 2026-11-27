@@ -119,20 +119,22 @@ export const notFound = {
 }
 
 /**
- * Demo recording. Put the file in /public/demo/ and set `src`, e.g. '/demo/utb-assistant.gif'
- * (an .mp4 or .webm works too and is much lighter). Set width/height to the file's real size.
- * kind: 'live' = recorded on the deployed system; 'mock' = the frontend's demo mode with prepared answers.
+ * Demo recording in /public/demo/. Use a silent .mp4 or .webm (no audio track) and set width and
+ * height to the file's real size. kind: 'live' = recorded on the deployed system; 'mock' = the
+ * frontend's demo mode with prepared answers.
  */
 export const demo: DemoMedia = {
-  src: null,
+  src: '/demo/utb-assistant-faq.mp4',
+  poster: '/demo/utb-assistant-faq-poster.webp',
   kind: 'live',
-  width: 1280,
-  height: 800,
-  alt: 'Screen recording of UTB Assistant answering a question in Czech, with links to its sources.',
+  width: 390,
+  height: 616,
+  alt: 'Screen recording of UTB Assistant answering questions in Czech about study office hours, a teacher’s contact details and scholarships, with the sources under each answer.',
 }
 
 export type DemoMedia = {
   src: string | null
+  poster?: string
   kind: 'live' | 'mock'
   width: number
   height: number

@@ -1,4 +1,5 @@
-import { Play } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Pause, Play } from 'lucide-react'
 import { demo } from '@/content'
 import { cn } from '@/lib/cn'
 
@@ -8,32 +9,34 @@ const captions = {
 } as const
 
 const isVideo = (src: string) => /\.(mp4|webm)$/i.test(src)
+const isPortrait = demo.height > demo.width
+
+// Portrait recordings keep their own shape, centred and never larger than their real size.
+const mediaClass = isPortrait
+  ? 'h-full w-auto max-w-full rounded-lg shadow-float ring-1 ring-border'
+  : 'size-full object-cover'
+const mediaStyle = isPortrait
+  ? { aspectRatio: `${demo.width} / ${demo.height}`, maxHeight: demo.height }
+  : undefined
 
 export function DemoMedia({ className }: { className?: string }) {
   return (
     <figure className={className}>
       <div
-        className="relative overflow-hidden rounded-xl bg-slate-50 ring-1 ring-border"
-        style={{ aspectRatio: `${demo.width} / ${demo.height}` }}
+        className={cn(
+          'relative flex items-center justify-center overflow-hidden rounded-xl bg-tint-50/70 ring-1 ring-border',
+          isPortrait && 'h-[clamp(28rem,68vh,42rem)] p-4 sm:p-6',
+        )}
+        style={isPortrait ? undefined : { aspectRatio: `${demo.width} / ${demo.height}` }}
       >
         {demo.src === null ? (
           <Placeholder />
         ) : isVideo(demo.src) ? (
-          <video
-            className="size-full object-cover"
-            src={demo.src}
-            width={demo.width}
-            height={demo.height}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label={demo.alt}
-          />
+          <DemoVideo src={demo.src} />
         ) : (
           <img
-            className="size-full object-cover"
+            className={mediaClass}
+            style={mediaStyle}
             src={demo.src}
             width={demo.width}
             height={demo.height}
@@ -49,6 +52,82 @@ export function DemoMedia({ className }: { className?: string }) {
           : captions[demo.kind]}
       </figcaption>
     </figure>
+  )
+}
+
+/**
+ * Silent, looping recording. Plays only while on screen and never on its own for visitors who
+ * prefer reduced motion; the button pauses and resumes it (WCAG 2.2.2).
+ */
+function DemoVideo({ src }: { src: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const pausedByUser = useRef(false)
+  const [playing, setPlaying] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion || !('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting && !pausedByUser.current) {
+          video.play().catch(() => {})
+        } else if (!entry?.isIntersecting) {
+          video.pause()
+        }
+      },
+      { threshold: 0.4 },
+    )
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [])
+
+  function togglePlayback() {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) {
+      pausedByUser.current = false
+      video.play().catch(() => {})
+    } else {
+      pausedByUser.current = true
+      video.pause()
+    }
+  }
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        className={mediaClass}
+        style={mediaStyle}
+        src={src}
+        poster={demo.poster}
+        width={demo.width}
+        height={demo.height}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label={demo.alt}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <button
+        type="button"
+        onClick={togglePlayback}
+        className="absolute right-3 bottom-3 inline-flex h-9 items-center gap-2 rounded-full bg-white/90 px-3.5 text-sm font-semibold shadow-float ring-1 ring-border backdrop-blur-sm transition-colors hover:bg-white"
+      >
+        {playing ? (
+          <Pause className="size-4 fill-current" aria-hidden="true" />
+        ) : (
+          <Play className="size-4 fill-current" aria-hidden="true" />
+        )}
+        {playing ? 'Pause' : 'Play'}
+        <span className="sr-only"> the demo recording</span>
+      </button>
+    </>
   )
 }
 
