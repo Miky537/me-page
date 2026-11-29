@@ -39,6 +39,14 @@ export const profile = {
   stack: 'Python · React · TypeScript',
   intro:
     'For my master’s thesis I built a Czech RAG assistant end to end, from raw website data to a deployed and evaluated system on one GPU server. The thesis won the NXP Award. At Chyron, I build React and TypeScript interfaces for live TV broadcasting.',
+  /** Portrait beside the hero text. While null, the hero is text only. */
+  photo: {
+    src: '/michal-kopcil.webp',
+    squareSrc: '/michal-kopcil-square.webp',
+    alt: 'Michal Kopčil smiling outdoors, with a black dog in the background',
+    width: 683,
+    height: 854,
+  } as Photo | null,
   location: 'Brno, Czech Republic',
   email: 'kopcil.misa@gmail.com',
   linkedin: 'https://www.linkedin.com/in/michal-kopcil1/',
@@ -48,6 +56,20 @@ export const profile = {
   },
 } as const
 
+/**
+ * Hero portrait in /public. src is a 4:5 crop for desktop; squareSrc is a tighter square crop
+ * for the small version on phones. width and height are those of src. position is the CSS
+ * object-position, for photos whose crop doesn't match the frame exactly.
+ */
+export type Photo = {
+  src: string
+  squareSrc?: string
+  alt: string
+  width: number
+  height: number
+  position?: string
+}
+
 /** Short facts shown as chips under the hero text. */
 export const highlights: ReadonlyArray<{ text: string; icon: LucideIcon }> = [
   { text: 'Ing. (MSc) Software Engineering · 2026', icon: GraduationCap },
@@ -55,7 +77,7 @@ export const highlights: ReadonlyArray<{ text: string; icon: LucideIcon }> = [
   { text: 'Brno', icon: MapPin },
 ]
 
-/** Hero illustration: the production request path, written as a schematic trace. */
+/** Trace card on the case study: the production request path, written as a schematic trace. */
 export const trace = {
   query: 'Kdy má otevřeno studijní oddělení?',
   translation: 'When is the study office open?',
@@ -66,7 +88,8 @@ export const trace = {
     { stage: 'Guard', detail: 'Answer, hedge or refuse', value: 'score ≥ 0.15' },
     { stage: 'Generate', detail: 'qwen3:14b, streamed', value: '1.4 s' },
   ],
-  /** Floating badge on the trace card. */
+  /** Floating badges on the trace card: facts about the pipeline it shows. */
+  hostingBadge: 'Self-hosted LLM',
   retrievalBadge: '90.8% retrieval accuracy',
   footnote:
     'Schematic of the production pipeline, not a live log. 1.4 s is the median time to first token.',
@@ -274,14 +297,14 @@ export const otherProjects: readonly Project[] = [
 export const experience = [
   {
     period: '11/2024 – now',
-    role: 'Frontend Developer',
+    role: 'Frontend Developer (Medior)',
     company: 'Chyron',
     place: 'Brno',
     text: 'Chyron makes software for live TV broadcasting. I build the React and TypeScript frontends of NewsTicker (its Headlines, Finance and Lottery modules) and CAMIO. Grids with tens of thousands of rows used to take 10–15 s to render; after my optimisation they take hundreds of milliseconds. I also refactor shared components and forms.',
   },
   {
     period: '07/2023 – 12/2023',
-    role: 'Junior Developer',
+    role: 'Frontend Developer (Junior)',
     company: 'Chyron',
     place: 'Brno',
     text: 'Components for the company UI library on MUI, with Storybook docs, custom React hooks and component tests.',

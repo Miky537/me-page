@@ -5,6 +5,7 @@ import { DemoMedia } from '@/components/demo-media'
 import { Pipeline } from '@/components/pipeline'
 import { Link } from '@/components/router'
 import { Section } from '@/components/section'
+import { TraceCard } from '@/components/trace-card'
 import { cn } from '@/lib/cn'
 import { Badge } from '@/ui/badge'
 import { Button } from '@/ui/button'
@@ -24,53 +25,58 @@ export function CaseStudyPage() {
             <ChevronLeft className="size-4" aria-hidden="true" />
             All projects
           </Link>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Badge variant="primary">
-              <GraduationCap aria-hidden="true" />
-              {caseStudy.meta[0]}
-            </Badge>
-            <Badge variant="primary">
-              <Award aria-hidden="true" />
-              {caseStudy.meta[1]}
-            </Badge>
-          </div>
-          <h1
-            id="page-title"
-            tabIndex={-1}
-            className="mt-5 text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.05] font-extrabold tracking-tight focus:outline-none"
-          >
-            {caseStudy.title}
-          </h1>
-          <p className="mt-5 max-w-[44rem] text-lg leading-relaxed text-muted-foreground">
-            {caseStudy.summary}
-          </p>
-          <ul aria-label="Tech stack" className="mt-6 flex flex-wrap gap-2">
-            {caseStudy.stack.map((item) => (
-              <li key={item}>
-                <Badge>{item}</Badge>
-              </li>
-            ))}
-          </ul>
-          {(thesisLinks.thesis || thesisLinks.award) && (
-            <div className="mt-6 flex flex-wrap gap-3">
-              {thesisLinks.thesis && (
-                <Button asChild variant="outline" size="sm">
-                  <a href={thesisLinks.thesis} target="_blank" rel="noopener noreferrer">
-                    Read the thesis
-                    <ArrowUpRight aria-hidden="true" />
-                  </a>
-                </Button>
-              )}
-              {thesisLinks.award && (
-                <Button asChild variant="outline" size="sm">
-                  <a href={thesisLinks.award} target="_blank" rel="noopener noreferrer">
-                    NXP award
-                    <ArrowUpRight aria-hidden="true" />
-                  </a>
-                </Button>
+          <div className="mt-6 grid items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+            <div>
+              <div className="flex flex-wrap gap-2">
+                <Badge variant="primary">
+                  <GraduationCap aria-hidden="true" />
+                  {caseStudy.meta[0]}
+                </Badge>
+                <Badge variant="primary">
+                  <Award aria-hidden="true" />
+                  {caseStudy.meta[1]}
+                </Badge>
+              </div>
+              <h1
+                id="page-title"
+                tabIndex={-1}
+                className="mt-5 text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.05] font-extrabold tracking-tight focus:outline-none"
+              >
+                {caseStudy.title}
+              </h1>
+              <p className="mt-5 max-w-[44rem] text-lg leading-relaxed text-muted-foreground">
+                {caseStudy.summary}
+              </p>
+              <ul aria-label="Tech stack" className="mt-6 flex flex-wrap gap-2">
+                {caseStudy.stack.map((item) => (
+                  <li key={item}>
+                    <Badge>{item}</Badge>
+                  </li>
+                ))}
+              </ul>
+              {(thesisLinks.thesis || thesisLinks.award) && (
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {thesisLinks.thesis && (
+                    <Button asChild variant="outline" size="sm">
+                      <a href={thesisLinks.thesis} target="_blank" rel="noopener noreferrer">
+                        Read the thesis
+                        <ArrowUpRight aria-hidden="true" />
+                      </a>
+                    </Button>
+                  )}
+                  {thesisLinks.award && (
+                    <Button asChild variant="outline" size="sm">
+                      <a href={thesisLinks.award} target="_blank" rel="noopener noreferrer">
+                        NXP award
+                        <ArrowUpRight aria-hidden="true" />
+                      </a>
+                    </Button>
+                  )}
+                </div>
               )}
             </div>
-          )}
+            <TraceCard />
+          </div>
         </Container>
       </header>
 
