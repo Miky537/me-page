@@ -52,7 +52,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/michal-kopcil1/',
   cv: {
     en: { href: '/cv/CV_Michal_Kopcil_EN.pdf', size: '275 KB' },
-    cz: { href: '/cv/CV_Michal_Kopcil_CZ.pdf', size: '365 KB' },
+    cz: { href: '/cv/CV_Michal_Kopcil_CZ.pdf', size: '364 KB' },
   },
 } as const
 
