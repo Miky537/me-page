@@ -51,8 +51,8 @@ export const profile = {
   email: 'kopcil.misa@gmail.com',
   linkedin: 'https://www.linkedin.com/in/michal-kopcil1/',
   cv: {
-    en: { href: '/cv/CV_Michal_Kopcil_EN.pdf', size: '333 KB' },
-    cz: { href: '/cv/CV_Michal_Kopcil_CZ.pdf', size: '364 KB' },
+    en: { href: '/cv/CV_Michal_Kopcil_EN.pdf', size: '335 KB' },
+    cz: { href: '/cv/CV_Michal_Kopcil_CZ.pdf', size: '366 KB' },
   },
 } as const
 
