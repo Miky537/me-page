@@ -208,8 +208,6 @@ export const skills = [
       'Open-source LLMs',
       'PyTorch',
       'Claude API',
-      'Structured output (Pydantic)',
-      'Prompt engineering',
       'LLM evaluation and ablations',
       'FastAPI',
     ],
