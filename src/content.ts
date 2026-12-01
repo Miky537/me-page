@@ -51,8 +51,8 @@ export const profile = {
   email: 'kopcil.misa@gmail.com',
   linkedin: 'https://www.linkedin.com/in/michal-kopcil1/',
   cv: {
-    en: { href: '/cv/CV_Michal_Kopcil_EN.pdf', size: '270 KB' },
-    cz: { href: '/cv/CV_Michal_Kopcil_CZ.pdf', size: '360 KB' },
+    en: { href: '/cv/CV_Michal_Kopcil_EN.pdf', size: '275 KB' },
+    cz: { href: '/cv/CV_Michal_Kopcil_CZ.pdf', size: '365 KB' },
   },
 } as const
 
@@ -211,6 +211,7 @@ export const skills = [
       'Prompt engineering',
       'LLM evaluation and ablations',
       'FastAPI',
+      'SQL (PostgreSQL, MySQL)',
       'Deployment on GCP',
     ],
   },
@@ -232,7 +233,7 @@ export const skills = [
     title: 'Workflow and tools',
     icon: Workflow,
     text: 'AI-first with Claude Code: I write the specs, review every diff and verify with tests.',
-    items: ['Claude Code', 'Git and CI', 'Docker', 'Linux'],
+    items: ['Claude Code', 'Git (GitHub, GitLab)', 'CI', 'Docker', 'Linux'],
   },
 ] as const satisfies ReadonlyArray<{
   title: string
